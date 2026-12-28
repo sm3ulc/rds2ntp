@@ -14,6 +14,30 @@ stayed within roughly 50-100 ms once the reception delay was corrected for.
 RDS is not authenticated: anyone transmitting on the frequency can send a false
 time. Don't rely on it for anything security-critical.
 
+## Status
+
+Early version, tested on one computer (Ubuntu 24.04, chrony 4.5, RTL2838 / R820T
+dongle, redsea 1.3.1) with one station.
+
+Tested:
+
+- Receiving and decoding clock time from a live station, and rejecting false times
+- chrony reading the samples and measuring their offset, in sessions of up to about
+  an hour
+- Setting up the Python environment and building redsea in a clean folder
+- Freeze detection, using a simulated radio
+
+Not confirmed yet:
+
+- Recovery after a real sleep and wake with the dongle connected
+- Running as a systemd service, and the installation steps that need `sudo`, on a
+  fresh computer
+- chrony switching to RDS when the internet is unavailable, including the `poll 6`
+  setting
+- Serving time to other computers on the network
+- Use with `ntpd`, which reads the same shared memory format
+- Long-term stability of the reception delay
+
 ## You need
 
 - An RTL-SDR dongle (tested with an RTL2838 / R820T) and an FM antenna
