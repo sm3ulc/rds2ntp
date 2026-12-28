@@ -1,0 +1,13 @@
+# Python environment (created in the project folder) and the redsea binary
+/bin/
+/include/
+/lib/
+/lib64
+/lib64/
+/share/
+/pyvenv.cfg
+__pycache__/
+# Generated graphs, backups
+rds*.png
+*~
+*.orig

@@ -1,0 +1,22 @@
+[Unit]
+Description=Feed RDS clock time (99.8 MHz) to chrony
+# chrony first, so the shared memory segment is created by root. One owned by
+# a normal user could be removed by systemd-logind when that user logs out.
+After=chrony.service
+Wants=chrony.service
+# Keep retrying, e.g. while the dongle is unplugged or in use
+StartLimitIntervalSec=0
+
+[Service]
+User=@USER@
+SupplementaryGroups=plugdev
+ExecStart=@DIR@/rds2ntp.sh 99.8 --delay 0.58
+Restart=always
+RestartSec=15
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
